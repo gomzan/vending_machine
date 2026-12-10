@@ -3,9 +3,9 @@ package model;
 import enums.ActionLetter;
 
 public class Product {
-    protected String name;
-    protected ActionLetter actionLetter;
-    protected int price;
+    private final String name;
+    private final ActionLetter actionLetter;
+    private final int price;
 
     public Product(String name, ActionLetter actionLetter, int price) {
         this.name = name;
