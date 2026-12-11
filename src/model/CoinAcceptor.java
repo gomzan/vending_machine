@@ -11,12 +11,16 @@ public class CoinAcceptor implements PaymentAcceptor{
         return amount;
     }
 
-    public void setAmount(int amount) {
-        this.amount = amount;
-    }
 
     @Override
     public boolean pay(int sum) {
-        return false;
+        if(sum <= 0){
+            return false;
+        }else if(amount >= sum){
+            amount -= sum;
+            return true;
+        }else {
+            return false;
+        }
     }
 }

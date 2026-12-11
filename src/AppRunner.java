@@ -61,9 +61,13 @@ public class AppRunner {
         try {
             for (int i = 0; i < products.size(); i++) {
                 if (products.get(i).getActionLetter().equals(ActionLetter.valueOf(action.toUpperCase()))) {
-                    coinAcceptor.setAmount(coinAcceptor.getAmount() - products.get(i).getPrice());
-                    print("Вы купили " + products.get(i).getName());
-                    break;
+                    if(!coinAcceptor.pay(products.get(i).getPrice())){
+                        print("Вы не можете купить");
+                        break;
+                    }else{
+                        print("Вы купили " + products.get(i).getName());
+                        break;
+                    }
                 } else if ("h".equalsIgnoreCase(action)) {
                     isExit = true;
                     break;
@@ -73,8 +77,6 @@ public class AppRunner {
             print("Недопустимая буква. Попрбуйте еще раз.");
             chooseAction(products);
         }
-
-
     }
 
     private void showActions(UniversalArray<Product> products) {
