@@ -1,0 +1,5 @@
+git add;
+git staus;
+git commit;
+git push;
+git init;
