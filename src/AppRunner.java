@@ -9,7 +9,7 @@ public class AppRunner {
 
     private final UniversalArray<Product> products = new UniversalArrayImpl<>();
 
-    private final CoinAcceptor coinAcceptor;
+    private final PaymentAcceptor coinAcceptor;
 
     private static boolean isExit = false;
 
@@ -36,7 +36,7 @@ public class AppRunner {
         print("В автомате доступны:");
         showProducts(products);
 
-        print("Монет на сумму: " + coinAcceptor.getAmount());
+        coinAcceptor.showPaymentInformation();
 
         UniversalArray<Product> allowProducts = new UniversalArrayImpl<>();
         allowProducts.addAll(getAllowedProducts().toArray());
@@ -44,10 +44,14 @@ public class AppRunner {
 
     }
 
+    public void showPaymentInformation(){
+
+    }
+
     private UniversalArray<Product> getAllowedProducts() {
         UniversalArray<Product> allowProducts = new UniversalArrayImpl<>();
         for (int i = 0; i < products.size(); i++) {
-            if (coinAcceptor.getAmount() >= products.get(i).getPrice()) {
+            if (coinAcceptor.canPay(products.get(i).getPrice())) {
                 allowProducts.add(products.get(i));
             }
         }
@@ -63,7 +67,7 @@ public class AppRunner {
                 if (products.get(i).getActionLetter().equals(ActionLetter.valueOf(action.toUpperCase()))) {
                     if(!coinAcceptor.pay(products.get(i).getPrice())){
                         print("Вы не можете купить");
-                        break;
+
                     }else{
                         print("Вы купили " + products.get(i).getName());
                         break;
