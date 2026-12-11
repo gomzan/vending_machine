@@ -1,6 +1,6 @@
 package model;
 
-public class CoinAcceptor {
+public class CoinAcceptor implements PaymentAcceptor{
     private int amount;
 
     public CoinAcceptor(int amount) {
@@ -13,5 +13,10 @@ public class CoinAcceptor {
 
     public void setAmount(int amount) {
         this.amount = amount;
+    }
+
+    @Override
+    public boolean pay(int sum) {
+        return false;
     }
 }
