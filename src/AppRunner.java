@@ -44,10 +44,6 @@ public class AppRunner {
 
     }
 
-    public void showPaymentInformation(){
-
-    }
-
     private UniversalArray<Product> getAllowedProducts() {
         UniversalArray<Product> allowProducts = new UniversalArrayImpl<>();
         for (int i = 0; i < products.size(); i++) {
@@ -60,9 +56,17 @@ public class AppRunner {
 
     private void chooseAction(UniversalArray<Product> products) {
         showActions(products);
+        print(" a - Пополнить баланс");
         print(" h - Выйти");
         String action = fromConsole().substring(0, 1);
         try {
+            if ("a".equalsIgnoreCase(action)) {
+                coinAcceptor.preparePayment();
+                return;
+            } else if ("h".equalsIgnoreCase(action)) {
+                isExit = true;
+                return;
+            }
             for (int i = 0; i < products.size(); i++) {
                 if (products.get(i).getActionLetter().equals(ActionLetter.valueOf(action.toUpperCase()))) {
                     if(!coinAcceptor.pay(products.get(i).getPrice())){
@@ -72,9 +76,6 @@ public class AppRunner {
                         print("Вы купили " + products.get(i).getName());
                         break;
                     }
-                } else if ("h".equalsIgnoreCase(action)) {
-                    isExit = true;
-                    break;
                 }
             }
         } catch (IllegalArgumentException e) {

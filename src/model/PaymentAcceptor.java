@@ -7,4 +7,6 @@ public interface PaymentAcceptor {
 
     public void showPaymentInformation();
 
+    public void preparePayment();
+
 }
